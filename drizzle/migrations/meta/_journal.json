@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796901915328,
+      "tag": "0000_create_fan_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796902148401,
+      "tag": "0001_content_tables_and_admin_roles",
+      "breakpoints": true
+    }
+  ]
+}

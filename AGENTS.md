@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Editable content (news, players, matches, fan messages) lives in Lovable Cloud tables; history, titles, gallery and arena copy live in `src/data/*.ts`. Why: only the first group changes week to week and is edited from `/admin`.
+- Public reads go through `getSiteContent` (`src/lib/content.functions.ts`) with the server publishable client; admin writes use `requireSupabaseAuth` and rely on `has_role(..., 'admin')` RLS. Why: one enforcement point, no service-role key in app code.
+- Every row has `is_demo`; pages show a "fictício" badge for demo rows. Why: the owner forbade presenting invented news, squads or results as real.
+- Image values stored in the database are a key of `images` (`src/data/images.ts`) or an https URL, resolved with `resolveImage`. Why: asset URLs are build-time pointers.
+- Site copy is Brazilian Portuguese; colors come from tokens in `src/styles.css` (black base, white primary, `brand` red for small accents only).
